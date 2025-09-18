@@ -1916,7 +1916,7 @@ def llm_prompt(*params):
 
                 print(f'[llm_prompt] response: {response} ...')
                 logging.info(f'[llm_prompt] response: {response} ...')
-                        print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] @@@@ START VLLM XOO ...')
+                print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] @@@@ START VLLM XOO ...')
                 vllm_start_response = requests.post(BACKEND_URL, json={
                     "method":"load",
                     "vllmcontainer":"container_vllm_xoo",
