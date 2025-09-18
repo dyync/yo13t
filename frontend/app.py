@@ -1865,6 +1865,25 @@ def llm_prompt(*params):
             print(f'[llm_prompt] >> got response == 200 ... {response}')
             logging.info(f'[llm_prompt] >> got response == 200 ... {response}')
         else:
+            print(f'[llm_prompt] >> got response != 200 ... stopping image ...')
+            logging.info(f'[llm_prompt] >> got response != 200 ... stopping image ...')
+            container_image_stop_response = requests.post(BACKEND_URL, json={
+                "method":"stop",
+                "model":"container_image"
+            }, timeout=60)
+            print(f'[llm_prompt] >> container_image_stop_response: {container_image_stop_response}')
+            logging.info(f'[llm_prompt] >> container_image_stop_response: {container_image_stop_response}')
+            
+            print(f'[llm_prompt] >> got response != 200 ... stopping video ...')
+            logging.info(f'[llm_prompt] >> got response != 200 ... stopping video ...')
+            container_video_stop_response = requests.post(BACKEND_URL, json={
+                "method":"stop",
+                "model":"container_video"
+            }, timeout=60)
+            print(f'[llm_prompt] >> container_video_stop_response: {container_video_stop_response}')
+            logging.info(f'[llm_prompt] >> container_video_stop_response: {container_video_stop_response}')
+
+
             print(f'[llm_prompt] >> got response != 200 ... starting ...')
             logging.info(f'[llm_prompt] >> got response != 200 ... starting ...')
             vllm_start_response = requests.post(BACKEND_URL, json={
@@ -1902,6 +1921,27 @@ def llm_prompt(*params):
                 print(f'[llm_prompt] >> got response == 200 ... {response}')
                 logging.info(f'[llm_prompt] >> got response == 200 ... {response}')
             else:
+                print(f'[llm_prompt] >> got response != 200 ... stopping image ...')
+                logging.info(f'[llm_prompt] >> got response != 200 ... stopping image ...')
+                container_image_stop_response = requests.post(BACKEND_URL, json={
+                    "method":"stop",
+                    "model":"container_image"
+                }, timeout=60)
+                print(f'[llm_prompt] >> container_image_stop_response: {container_image_stop_response}')
+                logging.info(f'[llm_prompt] >> container_image_stop_response: {container_image_stop_response}')
+                
+                print(f'[llm_prompt] >> got response != 200 ... stopping video ...')
+                logging.info(f'[llm_prompt] >> got response != 200 ... stopping video ...')
+                container_video_stop_response = requests.post(BACKEND_URL, json={
+                    "method":"stop",
+                    "model":"container_video"
+                }, timeout=60)
+                print(f'[llm_prompt] >> container_video_stop_response: {container_video_stop_response}')
+                logging.info(f'[llm_prompt] >> container_video_stop_response: {container_video_stop_response}')
+
+
+                print(f'[llm_prompt] >> got response != 200 ... starting ...')
+                logging.info(f'[llm_prompt] >> got response != 200 ... starting ...')
                 vllm_start_response = requests.post(BACKEND_URL, json={
                     "method":"start",
                     "model":"container_vllm_xoo"
