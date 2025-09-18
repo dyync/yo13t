@@ -2438,7 +2438,7 @@ def create_app():
 
 
 
-                with gr.Row(visible=True) as row_video_image_out:
+                with gr.Row() as row_video_image_out:
                     video_image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False, type="filepath", visible=False)
                     video_image_output_path = gr.Textbox(visible=False)
 
