@@ -1851,7 +1851,7 @@ def llm_prompt(*params):
         logging.info(f'[llm_prompt] >> SELECTED_MODEL_ID: {SELECTED_MODEL_ID} ')
         logging.info(f'[llm_prompt] >> got params: {params} ')
 
-
+        response = None
         try:
             response = requests.post(VLLM_URL, json={
                 "method": "status"
@@ -2437,16 +2437,11 @@ def create_app():
             with gr.TabItem("Video", id=3):
 
 
+                video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False, visible=False)
+                video_output_path = gr.Textbox(visible=False)
+                video_image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False, type="filepath", visible=False)
+                video_image_output_path = gr.Textbox(visible=False)
 
-                with gr.Row() as row_video_image_out:
-                    video_image_output = gr.Image(value=f'{IMAGE_DEFAULT}', label="Image", show_label=False, type="filepath", visible=False)
-                    video_image_output_path = gr.Textbox(visible=False)
-
-
-
-                with gr.Row() as row_video_out:
-                    video_output = gr.Video(value=f'{VIDEO_DEFAULT}', label="Video", show_label=False, visible=False)
-                    video_output_path = gr.Textbox(visible=False)
 
 
                 with gr.Row(visible=True) as row_video_prompt:
@@ -2581,6 +2576,10 @@ def create_app():
             lambda: gr.update(visible=False), 
             None, 
             video_output
+        ).then(
+            lambda: gr.update(visible=False), 
+            None, 
+            video_input_upload
         ).then(
             lambda: gr.update(visible=True), 
             None, 
